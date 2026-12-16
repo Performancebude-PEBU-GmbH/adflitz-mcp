@@ -9,21 +9,18 @@ metadata:
 
 # Adflitz ads workflows
 
-Adflitz (https://adflitz.com) connects AI assistants to a customer's paid-ads accounts: Meta, Google Ads, TikTok, Pinterest, Microsoft Advertising, LinkedIn, ChatGPT Ads and more. This skill tells you how to run the common ads jobs well with the Adflitz connector.
+Adflitz (https://adflitz.com) works with a customer's paid-ads accounts: Meta, Google Ads, TikTok, Pinterest, Microsoft Advertising, LinkedIn, ChatGPT Ads and more. This skill tells you how to run the common ads jobs well with the Adflitz connector.
 
-## Setup: connect Adflitz first
+## Connect Adflitz first
 
-Check whether Adflitz tools (names start with `adflitz_`) are available.
+Check whether the Adflitz tools (names start with `adflitz_`) are available.
 
-- **Not connected:** tell the user how to connect it, then stop and wait.
-  - claude.ai, Claude Desktop, mobile: Settings → Connectors. If **Adflitz** is listed in the Connectors Directory, click Connect; otherwise choose **Add custom connector** and enter `https://adflitz.com/api/mcp`. Sign in to Adflitz and approve.
-  - Claude Code: `claude mcp add --transport http adflitz https://adflitz.com/api/mcp`, then run `/mcp` to sign in.
-  - No Adflitz account yet: sign up at https://adflitz.com, then connect the ad accounts (see https://adflitz.com/docs/connect-ad-accounts).
+- **Not connected:** ask the user to connect the Adflitz connector in Claude (see https://adflitz.com/docs/mcp/claude-ai), then stop and wait. People without an Adflitz account can sign up at https://adflitz.com.
 - **Connected but a platform is missing:** `adflitz_connection_status` shows each platform and the link a person uses to connect it. Share that link; do not try to connect platforms yourself.
 
 ## Ground rules
 
-1. **Start by reading.** Call `adflitz_overview` once per task. It returns the brands (projects) with their ids, agent permissions, ad accounts and their `write_access`, connected platforms and open drafts. Use the brand's `project_id` in later calls. `adflitz_list_projects` also gives the brand's content language: write ad copy in that language.
+1. **Start by reading.** Call `adflitz_overview` once per task. It returns the brands (projects) with their ids, permissions, ad accounts and their `write_access`, connected platforms and open drafts. Use the brand's `project_id` in later calls. `adflitz_list_projects` also gives the brand's content language: write ad copy in that language.
 2. **Changes are drafts.** Every change is filed as a draft (`adflitz_create_draft`, `adflitz_create_campaign`). New campaigns, ad groups and ads are created **paused** unless the user asked for active.
 3. **Publish only on the user's word.** Show the draft (what changes, budget, targeting, copy) and ask. Publish with `adflitz_publish_draft` only after a clear yes ("go live", "publish", "approved"), and pass the user's words as `confirmation`. If the connection cannot publish, give the user the draft's review link instead.
 4. **Respect guardrails.** Budget guardrails and platform rules can block a draft. Never try to work around a block; explain it and propose a change within the limits.
@@ -56,7 +53,7 @@ The scored Adflitz audit with checklist scores is also available in the Adflitz 
 3. Research:
    - Google / Microsoft Search: `adflitz_research_keywords` with seed keywords or the landing page URL, target countries and language.
    - Locations and interests: `adflitz_search_targeting` (Google geo ids, Meta interests).
-   - Angles and hooks: ads library (Workflow 4).
+   - Angles and opening lines: ads library (Workflow 4).
 4. Rules: `adflitz_platform_options` and `adflitz_help` for the platform (limits, required fields, slots).
 5. Build:
    - **Google Search, Meta, Microsoft Search, LinkedIn:** one `adflitz_create_campaign` call with the whole tree (campaign with budget, ad groups or ad sets with keywords and targeting, ads with creative). Google Search: complete responsive search ads (up to 15 headlines, 4 descriptions) plus sitelinks, callouts and a structured snippet. Meta: several primary texts and headlines, an official CTA preset, images in the platform formats.
@@ -75,13 +72,13 @@ The scored Adflitz audit with checklist scores is also available in the Adflitz 
    - fix bidding or conversion tracking gaps.
 3. File the accepted changes as **one draft per platform** with `adflitz_create_draft` (`campaign.update`, `ad_group.update`, `ad.update`, `campaign.duplicate`). Use the Adflitz ids (UUIDs) of synced entities. Check writable fields with `adflitz_platform_options` first.
 4. Show before/after from `adflitz_get_draft`, then publish only on the user's yes.
-5. Autopilot: `adflitz_get_autopilot`, `adflitz_list_autopilot_rules` and `adflitz_run_autopilot` (dry run by default) show what the rules would do. Agents can only lower autonomy or tighten policy.
+5. Autopilot: `adflitz_get_autopilot`, `adflitz_list_autopilot_rules` and `adflitz_run_autopilot` (dry run by default) show what the rules would do. Autonomy can only be lowered, and the policy only tightened, from the conversation.
 
 ## Workflow 4: ads library search and creative ideas
 
 1. `adflitz_search_library` with a competitor name, domain or topic; `platform` is `meta` or `google`. Meta results include images and videos; Google results are Search text ads, useful for headlines and descriptions.
 2. `adflitz_get_library_ad` for one ad's full copy and media.
-3. Summarize patterns: hooks, offers, CTAs, formats, landing pages. Do not copy competitors' ads verbatim or reuse their trademarks.
+3. Summarize patterns: opening lines, offers, CTAs, formats, landing pages. Do not copy competitors' ads verbatim or reuse their trademarks.
 4. Turn a good reference into an on-brand draft: `adflitz_save_ad` keeps it in saved ads (`adflitz_list_saved_ads`, `adflitz_list_boards`), and `adflitz_clone_library_ad` files a paused draft in a writable account, rewritten in the brand's voice with the brand's landing page. It never publishes.
 5. Rendered Studio creatives are made in the Adflitz app (Studio).
 
@@ -90,7 +87,7 @@ The scored Adflitz audit with checklist scores is also available in the Adflitz 
 1. `adflitz_list_competitors` to see who is already tracked.
 2. `adflitz_search_library` for each competitor on Meta and Google; compare messaging, offers, formats and activity.
 3. `adflitz_track_competitor` (name, platform `meta` or `google`, website) adds a competitor to the watchlist so Adflitz keeps checking it. Track only competitors the user wants to follow.
-4. Deliver a short competitor brief: positioning, recurring hooks and offers, gaps the user's brand can use, and 2–3 ad ideas.
+4. Deliver a short competitor brief: positioning, recurring opening lines and offers, gaps the user's brand can use, and 2–3 ad ideas.
 
 ## Reporting
 
