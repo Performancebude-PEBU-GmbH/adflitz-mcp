@@ -1,6 +1,6 @@
-# Adflitz MCP: AI ad manager for Meta Ads, Google Ads, LinkedIn Ads, TikTok Ads and ChatGPT Ads
+# Adflitz: AI ad manager for Meta Ads, Google Ads, TikTok Ads, Pinterest Ads and more
 
-[Adflitz](https://adflitz.com) is an AI ad manager and ads MCP server for PPC and performance marketing. It connects your AI assistant to your paid-ads accounts (Meta, Google Ads, LinkedIn, ChatGPT Ads, TikTok, Pinterest, Snapchat, Reddit, X and Microsoft Ads). Your assistant handles ad reporting and campaign management, automates routine optimizations with autopilot rules, files change drafts, and a person approves them in Adflitz before anything is published.
+[Adflitz](https://adflitz.com) is an AI ad manager and ads MCP server for PPC and performance marketing. It connects Claude and other AI assistants to your paid-ads accounts: Meta Ads (Facebook and Instagram), Google Ads, TikTok Ads, Pinterest Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, Snapchat, Reddit and X. Your assistant audits ad accounts against best practice, reports performance across platforms, researches keywords and targeting, searches the ads library (Meta and Google) and tracks competitors. It creates and optimizes campaigns by filing change drafts, and every change is published only after you approve it.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=adflitz&config=eyJ1cmwiOiJodHRwczovL2FkZmxpdHouY29tL2FwaS9tY3AifQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Adflitz-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=adflitz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fadflitz.com%2Fapi%2Fmcp%22%7D)
@@ -14,11 +14,13 @@ This repository contains the client configuration only. The server is hosted by 
 | Sign-in | OAuth 2.1 with PKCE and dynamic client registration, or an `apk_…` API key as Bearer token |
 | Scopes | `adflitz.read`, `adflitz.draft`, `adflitz.publish` |
 | Docs | https://adflitz.com/docs/mcp |
+| Claude setup | https://adflitz.com/docs/mcp/claude-ai |
+| Website | https://adflitz.com |
 | Server card | https://adflitz.com/.well-known/mcp/server-card.json |
 | Privacy policy | https://adflitz.com/privacy |
 | Terms of service | https://adflitz.com/terms |
 | License | [MIT](LICENSE) |
-| Support | contact@adflitz.com |
+| Support | https://adflitz.com/support · contact@adflitz.com |
 
 ## Add it to your client
 
@@ -57,7 +59,7 @@ Some Adflitz actions use credits from your Adflitz workspace, the same as on the
 
 ## Tools
 
-26 tools over OAuth: workspace overview, projects, connection status, ad accounts, campaigns, ad groups, ads, performance reports, platform options, drafts (create, list, get, approve, reject, publish), competitor ad library search, swipe-file boards, activity feed and autopilot rules. Every tool declares `readOnlyHint`, `destructiveHint` and `openWorldHint`. All changes go through drafts and approval. See the [server card](https://adflitz.com/.well-known/mcp/server-card.json) for the full list.
+47 tools over OAuth: workspace overview, projects, connection status, ad accounts, campaigns, ad groups, ads, cross-platform performance reports, Google Ads search terms, keyword quality and conversion actions, keyword research, targeting lookup, platform options and reference, drafts (create a whole campaign, create, list, get, update, approve, reject, publish, delete), ads library search (Meta and Google), saved-ads boards, competitor watchlists, activity feed and autopilot rules. Every tool declares `readOnlyHint`, `destructiveHint` and `openWorldHint`. All changes go through drafts and are published only after your approval. See the [server card](https://adflitz.com/.well-known/mcp/server-card.json) for the full list.
 
 Agents installing Adflitz: see [llms-install.md](llms-install.md).
 
