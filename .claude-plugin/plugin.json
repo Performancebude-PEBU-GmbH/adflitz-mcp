@@ -1,12 +1,13 @@
 {
   "name": "adflitz",
-  "description": "AI ad manager for Claude: manage Meta Ads (Facebook Ads), Google Ads, LinkedIn Ads, TikTok Ads, ChatGPT Ads and more through an ads MCP server. Ad reporting, campaign management and autopilot, with every change published only after approval.",
-  "version": "1.1.0",
+  "description": "AI ad manager and ads MCP for Claude: audit ad accounts, create and optimize campaigns on Meta Ads (Facebook, Instagram), Google Ads, TikTok Ads, Pinterest Ads, Microsoft Ads, LinkedIn Ads and ChatGPT Ads, with performance reports, keyword research, ads library search and competitor research. Every change is filed as a draft and published only after your approval.",
+  "version": "1.1.1",
   "author": {
     "name": "PEBU GmbH",
-    "email": "contact@adflitz.com"
+    "email": "contact@adflitz.com",
+    "url": "https://adflitz.com"
   },
-  "homepage": "https://adflitz.com/docs/mcp",
+  "homepage": "https://adflitz.com",
   "repository": "https://github.com/Performancebude-PEBU-GmbH/adflitz-mcp",
   "keywords": [
     "AI ad manager",
@@ -23,7 +24,19 @@
     "performance marketing",
     "ad reporting",
     "autopilot",
-    "mcp"
+    "mcp",
+    "Pinterest Ads",
+    "Microsoft Ads",
+    "ad audit",
+    "ads library",
+    "competitor research",
+    "Claude skill"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "Adflitz",
+  "documentationUrl": "https://adflitz.com/docs/mcp/claude-ai",
+  "privacyPolicyUrl": "https://adflitz.com/privacy",
+  "termsOfServiceUrl": "https://adflitz.com/terms",
+  "supportUrl": "https://adflitz.com/support",
+  "icon": "./.claude-plugin/icon.png"
 }
