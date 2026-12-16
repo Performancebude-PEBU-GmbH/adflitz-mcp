@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "adflitz": {
+      "type": "http",
       "url": "https://adflitz.com/api/mcp"
     }
   }
