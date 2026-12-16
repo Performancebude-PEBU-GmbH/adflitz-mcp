@@ -2,9 +2,9 @@
 
 [Adflitz](https://adflitz.com) is an AI ad manager and ads MCP server for PPC and performance marketing. It connects Claude and other AI assistants to your paid-ads accounts: Meta Ads (Facebook and Instagram), Google Ads, TikTok Ads, Pinterest Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, Snapchat, Reddit and X. Your assistant audits ad accounts against best practice, reports performance across platforms, researches keywords and targeting, searches the ads library (Meta and Google) and tracks competitors. It creates and optimizes campaigns by filing change drafts, and every change is published only after you approve it.
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=adflitz&config=eyJ1cmwiOiJodHRwczovL2FkZmxpdHouY29tL2FwaS9tY3AifQ%3D%3D)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Adflitz-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=adflitz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fadflitz.com%2Fapi%2Fmcp%22%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Adflitz-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=adflitz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fadflitz.com%2Fapi%2Fmcp%22%7D)
+[Add to Cursor](https://cursor.com/en/install-mcp?name=adflitz&config=eyJ1cmwiOiJodHRwczovL2FkZmxpdHouY29tL2FwaS9tY3AifQ%3D%3D)
+[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=adflitz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fadflitz.com%2Fapi%2Fmcp%22%7D)
+[Install in VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=adflitz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fadflitz.com%2Fapi%2Fmcp%22%7D)
 
 This repository contains the client configuration only. The server is hosted by Adflitz:
 

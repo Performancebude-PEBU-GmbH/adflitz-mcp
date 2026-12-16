@@ -25,6 +25,5 @@
     "autopilot",
     "mcp"
   ],
-  "logo": "assets/logo.png",
   "license": "MIT"
 }

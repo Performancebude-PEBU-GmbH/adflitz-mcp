@@ -9,15 +9,6 @@
     "url": "https://github.com/Performancebude-PEBU-GmbH/adflitz-mcp",
     "source": "github"
   },
-  "icons": [
-    {
-      "src": "https://adflitz.com/adflitz-logo-400.png",
-      "mimeType": "image/png",
-      "sizes": [
-        "400x400"
-      ]
-    }
-  ],
   "remotes": [
     {
       "type": "streamable-http",
