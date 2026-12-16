@@ -40,6 +40,21 @@ This repository contains the client configuration only. The server is hosted by 
 
 **Grok, Perplexity, Mistral Le Chat:** add a custom MCP connector with the URL above.
 
+## Claude skill and plugin
+
+The plugin includes the **adflitz-ads** skill (`skills/adflitz-ads/`). It gives Claude guided workflows for the Adflitz connector: auditing an ad account, creating and optimizing campaigns on Google Ads, Meta, TikTok and Pinterest, performance reports, ads library search, competitor research and turning competitor ads into on-brand drafts. Changes stay drafts and are published only after you approve.
+
+**Claude Code:**
+
+```
+/plugin marketplace add Performancebude-PEBU-GmbH/adflitz-mcp
+/plugin install adflitz@adflitz
+```
+
+**claude.ai, Claude Desktop:** add the plugin, or download the skill as a ZIP from https://adflitz.com/skills/adflitz-ads.zip and upload it under Customize, then Skills. Then connect the Adflitz connector (`https://adflitz.com/api/mcp`).
+
+Some Adflitz actions use credits from your Adflitz workspace, the same as on the website. You can top up credits under Settings, then Billing, at https://adflitz.com.
+
 ## Tools
 
 26 tools over OAuth: workspace overview, projects, connection status, ad accounts, campaigns, ad groups, ads, performance reports, platform options, drafts (create, list, get, approve, reject, publish), competitor ad library search, swipe-file boards, activity feed and autopilot rules. Every tool declares `readOnlyHint`, `destructiveHint` and `openWorldHint`. All changes go through drafts and approval. See the [server card](https://adflitz.com/.well-known/mcp/server-card.json) for the full list.

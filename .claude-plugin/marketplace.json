@@ -1,0 +1,19 @@
+{
+  "name": "adflitz",
+  "description": "Adflitz plugin for Claude: the Adflitz ads connector plus the adflitz-ads skill with guided workflows for ad audits, campaign management, ads library search and competitor research.",
+  "owner": {
+    "name": "PEBU GmbH",
+    "email": "contact@adflitz.com",
+    "url": "https://adflitz.com"
+  },
+  "plugins": [
+    {
+      "name": "adflitz",
+      "source": "./",
+      "description": "AI ad manager for Claude: manage Meta Ads, Google Ads, TikTok Ads, Pinterest Ads and more through the Adflitz connector, with guided workflows in the adflitz-ads skill.",
+      "version": "1.1.0",
+      "author": { "name": "PEBU GmbH", "email": "contact@adflitz.com" },
+      "homepage": "https://adflitz.com/docs/mcp"
+    }
+  ]
+}
